@@ -773,6 +773,8 @@
     <string name="settings_car_music_link_drop_description">在部分車機上，車輛自身與 iPhone 的藍牙音樂連線會在 CarPlay 音樂開始時立即將其暫停。開啟後，CarPlay 執行期間 DiPlay 只中斷與本次工作階段 iPhone 的音樂連線，CarPlay 結束後嘗試重新連線；在部分車機上無法做到，CarPlay 結束後車機藍牙音樂可能保持中斷。車輛藍牙通話和配對保持不變。CarPlay 音訊透過車輛藍牙播放時不起作用。有線連線時使用在 DiPlay 中選擇的 iPhone。下次連線時生效。</string>
     <string name="settings_nwd_cluster_media">在儀表板顯示 CarPlay 曲目（實驗性）</string>
     <string name="settings_nwd_cluster_media_description">適用於配備 NWD CAN 服務和 Raise 福斯 CAN 盒的車機。CarPlay 播放音樂時，儀表板的音訊選單會顯示 IPOD、曲目計數和播放時間。CAN 盒無法顯示標題。立即生效。</string>
+    <string name="settings_nwd_carplay_handoff">CarPlay 期間中斷車機藍牙（實驗性）</string>
+    <string name="settings_nwd_carplay_handoff_description">適用於預裝 ZLink App 的 NWD 車機。CarPlay 執行時，DiPlay 會像 ZLink 一樣告知車機 CarPlay 已連線。車機隨後中斷 iPhone 的藍牙電話與音樂，不再暫停 CarPlay 音樂。通話經由 CarPlay 進行。CarPlay 結束時，DiPlay 會告知車機，讓它可以重新使用藍牙。立即生效。</string>
     <string name="call_echo_cancellation">通話回音消除（實驗性）</string>
     <string name="call_echo_cancellation_description">嘗試減少 CarPlay 通話中傳送給對方的喇叭回音。效果取決於車用主機。下次連線至 CarPlay 時生效。</string>
     <string name="call_voice_filter">更清晰的通話人聲（實驗性）</string>

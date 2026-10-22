@@ -87,6 +87,8 @@ object AirPlayPersistence {
     /** Read by CarPlayController under the same name. */
     private const val KEY_CAR_MUSIC_LINK_DROP = "car_music_link_drop"
     private const val KEY_NWD_CLUSTER_MEDIA = "nwd_cluster_media"
+    private const val KEY_NWD_CARPLAY_HANDOFF = "nwd_carplay_handoff"
+    private const val KEY_NWD_CARPLAY_REPORTED = "nwd_carplay_reported"
     private const val KEY_CALL_ECHO_CANCELLATION = "call_echo_cancellation"
     private const val KEY_CALL_VOICE_FILTER = "call_voice_filter"
     private const val KEY_CALL_SPEAKERPHONE = "call_speakerphone"
@@ -830,6 +832,24 @@ object AirPlayPersistence {
 
     fun saveNwdClusterMedia(context: Context, enabled: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_NWD_CLUSTER_MEDIA, enabled).apply()
+    }
+
+    /** Tell NWD head units that CarPlay runs, so they release the iPhone's Bluetooth; applies at once. */
+    fun loadNwdCarPlayHandoff(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_NWD_CARPLAY_HANDOFF, false)
+
+    fun saveNwdCarPlayHandoff(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_NWD_CARPLAY_HANDOFF, enabled).apply()
+    }
+
+    /** The CarPlay link DiPlay last reported as connected to the head unit, kept across process ends. */
+    fun loadNwdCarPlayReported(context: Context): String? =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_NWD_CARPLAY_REPORTED, null)
+
+    fun saveNwdCarPlayReported(context: Context, link: String?) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().apply {
+            if (link == null) remove(KEY_NWD_CARPLAY_REPORTED) else putString(KEY_NWD_CARPLAY_REPORTED, link)
+        }.commit()
     }
 
     fun loadSmoothVideo(context: Context): Boolean =

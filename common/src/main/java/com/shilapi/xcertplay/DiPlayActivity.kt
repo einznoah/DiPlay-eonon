@@ -2191,6 +2191,13 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     NwdClusterMedia.onSettingChanged()
                 }
             }
+            if (NwdCarPlayHandoff.available(this)) {
+                toggle(card, getString(R.string.settings_nwd_carplay_handoff), getString(R.string.settings_nwd_carplay_handoff_description),
+                    AirPlayPersistence.loadNwdCarPlayHandoff(this)) {
+                    AirPlayPersistence.saveNwdCarPlayHandoff(this, it)
+                    NwdCarPlayHandoff.onSettingChanged(this)
+                }
+            }
         }
         filteredSection(content, SettingsSection.CAR_BUTTON,
             getString(R.string.car_button_in_carplay), R.drawable.ic_dp_car) { card -> carButtonCard = card; carButtonControls(card) }

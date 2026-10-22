@@ -24,6 +24,8 @@
         <package android:name="com.byd.carsettings" />
         <!-- NWD head units: the CAN service that forwards CarPlay's track to the instrument cluster. -->
         <package android:name="com.nwd.can.setting" />
+        <!-- NWD head units: the Bluetooth service that releases the iPhone while CarPlay runs. -->
+        <package android:name="com.bt.bc03" />
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="content" android:mimeType="application/vnd.android.package-archive" />

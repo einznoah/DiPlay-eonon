@@ -916,6 +916,7 @@ open class CarPlayHostActivity : ComponentActivity() {
             OwnScreenStart.start(this, Intent(this, DiPlayActivity::class.java), ::appendLog)
             finish(); return
         }
+        NwdCarPlayHandoff.recover(this)
         window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         getSystemService(android.hardware.display.DisplayManager::class.java)
             ?.registerDisplayListener(clusterDisplayListener, mainHandler)
@@ -5495,6 +5496,7 @@ open class CarPlayHostActivity : ComponentActivity() {
                     showConnectionHelp(null)
                     callPopupSessionReady = true
                     updateCallPopupGuard()
+                    NwdCarPlayHandoff.onSessionActive(this@CarPlayHostActivity, wirelessEnabled)
                     reconnectAttempts = 0
                     logThemeState(ThemeModeDiagnostics.Source.SESSION_ACTIVE, resources.configuration)
                     syncAirPlayDarkMode(ThemeModeDiagnostics.Source.SESSION_ACTIVE)
@@ -5543,6 +5545,7 @@ open class CarPlayHostActivity : ComponentActivity() {
                     CarPlayBackgroundSession.active = false
                     callPopupSessionReady = false
                     updateCallPopupGuard()
+                    NwdCarPlayHandoff.onSessionEnded()
                     if (menuOpen) {
                         recoveryPendingAfterMenu = true
                         return@runOnUiThread
@@ -6335,6 +6338,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         if (oldController?.isWiredTransport == true) WiredTeardownGuard.hold(oldController)
         CarPlayMediaKeys.detach(oldController)
         CarPlayBackgroundSession.clear(oldController, keepOwner = true)
+        NwdCarPlayHandoff.onSessionEnded()
         controller = null
         oldSink?.let(retiringSinks::add)
         sink = null
@@ -6577,6 +6581,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         if (oldController?.isWiredTransport == true) WiredTeardownGuard.hold(oldController)
         CarPlayMediaKeys.detach(oldController)
         CarPlayBackgroundSession.clear(oldController)
+        NwdCarPlayHandoff.onStopped()
         controller = null
         oldSink?.let(retiringSinks::add)
         sink = null
