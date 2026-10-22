@@ -160,6 +160,7 @@ internal object CarPlayMediaKeys {
                 ensureDisplayOnlyLocked()
                 ClusterMusicState.publish(update, artwork)
                 updateInitialAlbumRecovery(expected)
+                NwdClusterMedia.onNowPlaying(appContext, update)
                 // The iPhone repeats NowPlayingUpdate about twice a second for the position alone.
                 // Republishing the metadata each time sent a copy of the artwork through system_server
                 // to every media listener, and on a DiLink 5.0 Tang that exhausted memory within
@@ -429,6 +430,7 @@ internal object CarPlayMediaKeys {
         carBluetoothAudio = false
         mediaAudioActive = false
         nowPlaying = CarPlayNowPlaying()
+        NwdClusterMedia.clear()
         artwork = null
         artworkCache.clear()
         ClusterMusicState.publish(CarPlayNowPlaying(), null)

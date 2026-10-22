@@ -2184,6 +2184,13 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 AirPlayPersistence.saveCarMusicLinkDrop(this, it)
                 markReconnectNeeded()
             }
+            if (NwdClusterMedia.available(this)) {
+                toggle(card, getString(R.string.settings_nwd_cluster_media), getString(R.string.settings_nwd_cluster_media_description),
+                    AirPlayPersistence.loadNwdClusterMedia(this)) {
+                    AirPlayPersistence.saveNwdClusterMedia(this, it)
+                    NwdClusterMedia.onSettingChanged()
+                }
+            }
         }
         filteredSection(content, SettingsSection.CAR_BUTTON,
             getString(R.string.car_button_in_carplay), R.drawable.ic_dp_car) { card -> carButtonCard = card; carButtonControls(card) }

@@ -86,6 +86,7 @@ object AirPlayPersistence {
     private const val KEY_CAR_BLUETOOTH_AUDIO = "car_bluetooth_audio"
     /** Read by CarPlayController under the same name. */
     private const val KEY_CAR_MUSIC_LINK_DROP = "car_music_link_drop"
+    private const val KEY_NWD_CLUSTER_MEDIA = "nwd_cluster_media"
     private const val KEY_CALL_ECHO_CANCELLATION = "call_echo_cancellation"
     private const val KEY_CALL_VOICE_FILTER = "call_voice_filter"
     private const val KEY_CALL_SPEAKERPHONE = "call_speakerphone"
@@ -821,6 +822,14 @@ object AirPlayPersistence {
 
     fun saveCarMusicLinkDrop(context: Context, enabled: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_CAR_MUSIC_LINK_DROP, enabled).apply()
+    }
+
+    /** CarPlay track number and time on the cluster of NWD head units; applies at once. */
+    fun loadNwdClusterMedia(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_NWD_CLUSTER_MEDIA, false)
+
+    fun saveNwdClusterMedia(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_NWD_CLUSTER_MEDIA, enabled).apply()
     }
 
     fun loadSmoothVideo(context: Context): Boolean =
