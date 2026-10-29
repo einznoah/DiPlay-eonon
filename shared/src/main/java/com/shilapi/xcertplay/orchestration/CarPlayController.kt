@@ -1887,6 +1887,20 @@ class CarPlayController(
             }
             if (wirelessActiveReported.get() && error !is Error) {
                 debugLog("wireless RFCOMM control ended after tunnel handoff: ${error.message}")
+            } else if (
+                error !is Error &&
+                isWirelessHandoffInProgress(
+                    handoffRequested = wirelessHandoffRequested.get(),
+                    tunnelActive = wirelessTunnelChannel != null,
+                    sessionActive = activeSession != null,
+                )
+            ) {
+                // Same as CHANNEL_CLOSED above: the head unit or iPhone may drop Bluetooth before the
+                // tunnel identifies. The handoff watchdog still fails a tunnel that never gets ready.
+                debugLog(
+                    "wireless Bluetooth bootstrap failed during handoff: ${error.message}; " +
+                        "keeping the Wi-Fi AirPlay tunnel alive",
+                )
             } else {
                 debugLog("wireless bring-up failed", error)
                 if (error is Error) throw error

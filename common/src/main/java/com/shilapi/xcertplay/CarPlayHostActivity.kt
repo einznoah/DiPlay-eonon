@@ -5496,7 +5496,9 @@ open class CarPlayHostActivity : ComponentActivity() {
                     showConnectionHelp(null)
                     callPopupSessionReady = true
                     updateCallPopupGuard()
-                    NwdCarPlayHandoff.onSessionActive(this@CarPlayHostActivity, wirelessEnabled)
+                    // Wireless waits for WirelessActive: the head unit's release also drops SPP,
+                    // which still carries iAP2 until the Wi-Fi tunnel takes over.
+                    if (!wirelessEnabled) NwdCarPlayHandoff.onSessionActive(this@CarPlayHostActivity, wireless = false)
                     reconnectAttempts = 0
                     logThemeState(ThemeModeDiagnostics.Source.SESSION_ACTIVE, resources.configuration)
                     syncAirPlayDarkMode(ThemeModeDiagnostics.Source.SESSION_ACTIVE)
@@ -5615,6 +5617,8 @@ open class CarPlayHostActivity : ComponentActivity() {
             callPopupSessionReady = false
             updateCallPopupGuard()
         }
+        // Not in WirelessActiveFallback: there the Bluetooth link is the only iAP2 channel.
+        if (status == CarPlayStatus.WirelessActive) NwdCarPlayHandoff.onSessionActive(this, wireless = true)
         if (menuOpen) {
             if (status is CarPlayStatus.Failed) failurePendingAfterMenu = status
             return@report
