@@ -766,6 +766,8 @@
     <string name="settings_nwd_cluster_media_description">适用于带 NWD CAN 服务和 Raise 大众 CAN 盒的车机。CarPlay 播放音乐时，仪表盘的音频菜单显示 IPOD、曲目计数和播放时间。CAN 盒无法显示标题。立即生效。</string>
     <string name="settings_nwd_carplay_handoff">CarPlay 期间断开车机蓝牙（实验性）</string>
     <string name="settings_nwd_carplay_handoff_description">适用于预装 ZLink 应用的 NWD 车机。CarPlay 运行时，DiPlay 会像 ZLink 一样告知车机 CarPlay 已连接。车机随后断开 iPhone 的蓝牙电话和音乐，不再暂停 CarPlay 音乐。通话经由 CarPlay 进行。CarPlay 结束时，DiPlay 会告知车机，使其可以重新使用蓝牙。立即生效。</string>
+    <string name="settings_nwd_subwoofer">由 ESP32 控制低音炮音量（实验性）</string>
+    <string name="settings_nwd_subwoofer_description">适用于 USB 口接有 ESP32（CP2102）的 NWD 主机，该 ESP32 发送“@SUB 0–15”行，例如大众 Touch Adapter 桥接器。DiPlay 像 DSP → Output → Sub 一样设置低音炮音量。DiPlay 打开时生效，并立即应用。仅在一款 Eonon 固件上测试过。</string>
     <string name="call_echo_cancellation">通话回声消除（实验性）</string>
     <string name="call_echo_cancellation_description">尝试减少 CarPlay 通话中发送给对方的扬声器回声。效果取决于车载主机。下次连接 CarPlay 时生效。</string>
     <string name="call_voice_filter">更清晰的通话人声（实验性）</string>

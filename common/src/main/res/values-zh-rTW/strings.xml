@@ -775,6 +775,8 @@
     <string name="settings_nwd_cluster_media_description">適用於配備 NWD CAN 服務和 Raise 福斯 CAN 盒的車機。CarPlay 播放音樂時，儀表板的音訊選單會顯示 IPOD、曲目計數和播放時間。CAN 盒無法顯示標題。立即生效。</string>
     <string name="settings_nwd_carplay_handoff">CarPlay 期間中斷車機藍牙（實驗性）</string>
     <string name="settings_nwd_carplay_handoff_description">適用於預裝 ZLink App 的 NWD 車機。CarPlay 執行時，DiPlay 會像 ZLink 一樣告知車機 CarPlay 已連線。車機隨後中斷 iPhone 的藍牙電話與音樂，不再暫停 CarPlay 音樂。通話經由 CarPlay 進行。CarPlay 結束時，DiPlay 會告知車機，讓它可以重新使用藍牙。立即生效。</string>
+    <string name="settings_nwd_subwoofer">由 ESP32 控制重低音音量（實驗性）</string>
+    <string name="settings_nwd_subwoofer_description">適用於 USB 埠接有 ESP32（CP2102）的 NWD 主機，該 ESP32 會傳送「@SUB 0–15」行，例如福斯 Touch Adapter 橋接器。DiPlay 會像 DSP → Output → Sub 一樣設定重低音音量。DiPlay 開啟時運作，並立即套用。僅在一款 Eonon 韌體上測試過。</string>
     <string name="call_echo_cancellation">通話回音消除（實驗性）</string>
     <string name="call_echo_cancellation_description">嘗試減少 CarPlay 通話中傳送給對方的喇叭回音。效果取決於車用主機。下次連線至 CarPlay 時生效。</string>
     <string name="call_voice_filter">更清晰的通話人聲（實驗性）</string>

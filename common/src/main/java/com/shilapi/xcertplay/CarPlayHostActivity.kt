@@ -917,6 +917,7 @@ open class CarPlayHostActivity : ComponentActivity() {
             finish(); return
         }
         NwdCarPlayHandoff.recover(this)
+        NwdSubwoofer.start(this)
         window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         getSystemService(android.hardware.display.DisplayManager::class.java)
             ?.registerDisplayListener(clusterDisplayListener, mainHandler)
@@ -6586,6 +6587,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         CarPlayMediaKeys.detach(oldController)
         CarPlayBackgroundSession.clear(oldController)
         NwdCarPlayHandoff.onStopped()
+        NwdSubwoofer.stop()
         controller = null
         oldSink?.let(retiringSinks::add)
         sink = null

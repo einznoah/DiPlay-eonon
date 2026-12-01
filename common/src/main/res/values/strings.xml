@@ -805,6 +805,8 @@
     <string name="settings_nwd_cluster_media_description">For head units with the NWD CAN service and a Raise Volkswagen CAN box. While CarPlay plays music, the cluster\'s audio menu shows IPOD with a track count and the playing time. The CAN box cannot show titles. Applies at once.</string>
     <string name="settings_nwd_carplay_handoff">Disconnect the car\'s Bluetooth during CarPlay (experimental)</string>
     <string name="settings_nwd_carplay_handoff_description">For NWD head units with the factory ZLink app. While CarPlay runs, DiPlay tells the head unit that CarPlay is connected, as ZLink does. The head unit then disconnects the iPhone\'s Bluetooth phone and music and stops pausing CarPlay music. Calls go through CarPlay. When CarPlay ends, DiPlay tells the head unit, so it can use Bluetooth again. Applies at once.</string>
+    <string name="settings_nwd_subwoofer">Subwoofer level from an ESP32 (experimental)</string>
+    <string name="settings_nwd_subwoofer_description">For NWD head units with an ESP32 on a USB port (CP2102) that sends “@SUB 0–15” lines, for example the VW Touch Adapter bridge. DiPlay sets the subwoofer level like DSP → Output → Sub. Works while DiPlay is open and applies at once. Tested on one Eonon firmware only.</string>
     <string name="call_echo_cancellation">Call echo cancellation (experimental)</string>
     <string name="call_echo_cancellation_description">Tries to reduce speaker echo sent to the other person during CarPlay calls. Results depend on the head unit. Applies at the next CarPlay connection.</string>
     <string name="call_voice_filter">Clearer call voices (experimental)</string>

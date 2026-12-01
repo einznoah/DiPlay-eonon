@@ -26,6 +26,8 @@
         <package android:name="com.nwd.can.setting" />
         <!-- NWD head units: the Bluetooth service that releases the iPhone while CarPlay runs. -->
         <package android:name="com.bt.bc03" />
+        <!-- NWD head units: the kernel service that sets the DSP subwoofer level. -->
+        <package android:name="com.nwd.kernel" />
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="content" android:mimeType="application/vnd.android.package-archive" />
