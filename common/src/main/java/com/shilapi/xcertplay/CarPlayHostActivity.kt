@@ -5850,6 +5850,7 @@ open class CarPlayHostActivity : ComponentActivity() {
             } else {
                 null
             },
+            beforeVendorBluetoothBootstrap = { NwdCarPlayHandoff.releaseBeforeBluetoothBootstrap(applicationContext) },
         )
         controller = next
         resetSidePanel() // a new session starts without the side panel

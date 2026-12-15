@@ -202,6 +202,11 @@ class CarPlayController(
     private val clearPairRecord: (devicePublicKeyPem: ByteArray) -> Unit = {},
     private val locationProvider: Iap2LocationProvider? = null,
     private val vehicleStatusProvider: com.shilapi.xcertplay.transport.VehicleStatusProvider? = null,
+    /**
+     * Runs on the connection thread just before DiPlay asks a Goodocom module for the iPhone's
+     * iAP2 channel, so the head unit can stop its own Bluetooth work first. May block briefly.
+     */
+    private val beforeVendorBluetoothBootstrap: () -> Unit = {},
 ) : Closeable {
     /** Wired restarts must not claim the iPhone while this controller still owns USB work. */
     val isWiredTransport: Boolean get() = config.transport == CarPlayTransport.WIRED
@@ -3197,6 +3202,7 @@ class CarPlayController(
         val bootstrap = GocBluetoothBootstrap()
         if (!bootstrap.isAvailable()) return
         try {
+            beforeVendorBluetoothBootstrap()
             bootstrap.requestIap2Channel(address)
             connectionDiagnostic("Bluetooth vendor bootstrap module=goc requested=true")
             Thread.sleep(GocBluetoothBootstrap.CHANNEL_SETTLE_MILLIS)
