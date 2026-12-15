@@ -802,6 +802,12 @@
     <string name="settings_car_bluetooth_audio_description">DiPlayがiPhoneにCarPlay音声の出力先を提供しないことで、音楽・ナビ・通話を車とiPhoneのBluetooth接続で再生します。iPhoneを車とペアリングしたまま、車の音声入力をBluetoothにしてください。音がiPhone本体から出る場合はオフにしてください。セッション中にこの変更を適用すると、CarPlayを再接続します。</string>
     <string name="settings_car_music_link_drop">CarPlay中は車のBluetoothミュージックを切断（実験的機能）</string>
     <string name="settings_car_music_link_drop_description">一部のヘッドユニットでは、車自身のiPhoneとのBluetoothミュージック接続が、CarPlayの音楽を再生直後に一時停止させます。オンにすると、CarPlayの動作中はこのセッションのiPhoneとのミュージック接続だけをDiPlayが切断し、CarPlayの終了時に再接続を試みます。一部のヘッドユニットではそれができず、CarPlayの終了後も車のBluetoothミュージックが切断されたままになることがあります。車のBluetoothでの通話とペアリングはそのままです。CarPlayの音声を車のBluetoothで再生している場合は何もしません。ケーブル接続ではDiPlayで選んだiPhoneを使います。次回の接続から有効になります。</string>
+    <string name="settings_nwd_cluster_media">メーターにCarPlayの曲を表示（実験的機能）</string>
+    <string name="settings_nwd_cluster_media_description">NWDのCANサービスとRaise製フォルクスワーゲン用CANボックスを備えたヘッドユニット向け。CarPlayで音楽を再生中、メーターのオーディオメニューにIPODと曲番号、再生時間が表示されます。CANボックスは曲名を表示できません。すぐに適用されます。</string>
+    <string name="settings_nwd_carplay_handoff">CarPlay中は車のBluetoothを切断（実験的機能）</string>
+    <string name="settings_nwd_carplay_handoff_description">純正ZLinkアプリを搭載したNWDヘッドユニット向け。CarPlayの動作中、DiPlayはZLinkと同様にCarPlayが接続中であることをヘッドユニットに伝えます。ヘッドユニットはiPhoneのBluetooth電話と音楽を切断し、CarPlayの音楽を一時停止しなくなります。通話はCarPlay経由になります。CarPlayが終了するとDiPlayがヘッドユニットに伝え、Bluetoothを再び使えるようにします。すぐに適用されます。</string>
+    <string name="settings_nwd_subwoofer">ESP32からサブウーファーレベルを設定（実験的機能）</string>
+    <string name="settings_nwd_subwoofer_description">USBポート（CP2102）に接続したESP32が「@SUB 0–15」行を送るNWDヘッドユニット向け（例：VW Touch Adapterブリッジ）。DiPlayはDSP → 出力 → Subと同じようにサブウーファーレベルを設定します。DiPlayが開いている間に動作し、すぐに適用されます。Eononのファームウェア1種類でのみテスト済みです。</string>
     <string name="call_echo_cancellation">通話のエコーキャンセル（実験的機能）</string>
     <string name="call_echo_cancellation_description">CarPlay通話時に相手へ届くスピーカーの反響音を軽減します。効果は車載端末によって異なります。次回接続から有効です。</string>
     <string name="call_voice_filter">通話音声を聞き取りやすくする（実験的機能）</string>

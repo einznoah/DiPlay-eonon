@@ -796,6 +796,12 @@
     <string name="settings_car_bluetooth_audio_description">DiPlay는 iPhone에 CarPlay 오디오를 제공하지 않으므로 음악, 내비게이션 및 통화는 iPhone과 차량 간 Bluetooth 연결을 통해 재생되어야 합니다. iPhone을 차량과 페어링된 상태로 두고 차량의 오디오 소스로 Bluetooth를 선택하세요. 소리가 iPhone에서 재생되면 이 기능을 끄세요. 세션 중에 이 변경을 적용하면 CarPlay가 다시 연결됩니다.</string>
     <string name="settings_car_music_link_drop">CarPlay 중 차량 Bluetooth 음악 연결 끊기 (실험 기능)</string>
     <string name="settings_car_music_link_drop_description">일부 헤드 유닛에서는 차량 자체의 iPhone Bluetooth 음악 연결이 CarPlay 음악이 시작되자마자 일시 정지시킵니다. 켜면 CarPlay가 실행되는 동안 DiPlay가 이 세션의 iPhone과의 음악 연결만 끊고, CarPlay가 끝나면 다시 연결을 시도합니다. 일부 헤드 유닛에서는 이것이 불가능하며, CarPlay가 끝난 뒤에도 차량 Bluetooth 음악이 꺼진 채로 남을 수 있습니다. 차량 Bluetooth 통화와 페어링은 유지됩니다. CarPlay 오디오가 차량 Bluetooth로 재생될 때는 아무것도 하지 않습니다. 케이블 연결에서는 DiPlay에서 선택한 iPhone을 사용합니다. 다음 연결부터 적용됩니다.</string>
+    <string name="settings_nwd_cluster_media">계기판에 CarPlay 트랙 표시 (실험 기능)</string>
+    <string name="settings_nwd_cluster_media_description">NWD CAN 서비스와 Raise 폭스바겐 CAN 박스가 있는 헤드 유닛용입니다. CarPlay에서 음악을 재생하는 동안 계기판 오디오 메뉴에 IPOD와 트랙 번호, 재생 시간이 표시됩니다. CAN 박스는 제목을 표시할 수 없습니다. 바로 적용됩니다.</string>
+    <string name="settings_nwd_carplay_handoff">CarPlay 중 차량 Bluetooth 연결 끊기 (실험 기능)</string>
+    <string name="settings_nwd_carplay_handoff_description">순정 ZLink 앱이 있는 NWD 헤드 유닛용입니다. CarPlay가 실행되는 동안 DiPlay는 ZLink처럼 CarPlay가 연결되었다고 헤드 유닛에 알립니다. 그러면 헤드 유닛이 iPhone의 Bluetooth 전화와 음악 연결을 끊고 CarPlay 음악을 더 이상 일시 정지하지 않습니다. 통화는 CarPlay로 연결됩니다. CarPlay가 끝나면 DiPlay가 헤드 유닛에 알려 Bluetooth를 다시 사용할 수 있게 합니다. 바로 적용됩니다.</string>
+    <string name="settings_nwd_subwoofer">ESP32로 서브우퍼 레벨 설정 (실험 기능)</string>
+    <string name="settings_nwd_subwoofer_description">USB 포트(CP2102)의 ESP32가 “@SUB 0–15” 줄을 보내는 NWD 헤드 유닛용입니다(예: VW Touch Adapter 브리지). DiPlay는 DSP → 출력 → Sub와 같은 방식으로 서브우퍼 레벨을 설정합니다. DiPlay가 열려 있는 동안 작동하며 바로 적용됩니다. Eonon 펌웨어 한 가지에서만 테스트했습니다.</string>
     <string name="call_echo_cancellation">통화 에코 제거 (실험 기능)</string>
     <string name="call_echo_cancellation_description">CarPlay 통화 중 상대방에게 전달되는 스피커 에코를 줄입니다. 결과는 헤드 유닛에 따라 다릅니다. 다음 CarPlay 연결부터 적용됩니다.</string>
     <string name="call_voice_filter">더 선명한 통화 음성 (실험 기능)</string>
