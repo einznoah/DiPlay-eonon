@@ -9,6 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import java.lang.reflect.InvocationTargetException
+import java.util.concurrent.Executor
 
 class PlatformTetheringStartTest {
     private val candidate = PlatformTetheringStart.Candidate(
@@ -102,5 +103,71 @@ class PlatformTetheringStartTest {
         ), exemptions)
         // A bare "L" would exempt every class in the process, including CarPlay's own code paths.
         assertTrue(exemptions.all { it.startsWith("Landroid/") && it.length > "Landroid/".length })
+    }
+
+    interface FakeStartCallback {
+        fun onTetheringStarted()
+        fun onTetheringFailed(error: Int)
+    }
+
+    class FakeTetheringManager(private val outcome: (FakeStartCallback) -> Unit) {
+        val types = mutableListOf<Int>()
+        fun startTethering(type: Int, executor: Executor, callback: FakeStartCallback) {
+            types += type
+            executor.execute { outcome(callback) }
+        }
+    }
+
+    class RejectingTetheringManager {
+        @Suppress("UNUSED_PARAMETER")
+        fun startTethering(type: Int, executor: Executor, callback: FakeStartCallback): Unit = throw SecurityException("refused")
+    }
+
+    @Test
+    fun tetheringManagerStartReportsZeroAndAsksForWifi() {
+        val manager = FakeTetheringManager { it.onTetheringStarted() }
+        val results = mutableListOf<Int>()
+        val failures = mutableListOf<String>()
+        val log = mutableListOf<String>()
+
+        assertTrue(PlatformTetheringStart.invokeTetheringManager(manager, FakeStartCallback::class.java, results::add, failures, log::add))
+        assertEquals(listOf(0), manager.types)
+        assertEquals(listOf(0), results)
+        assertTrue(failures.isEmpty())
+        assertTrue(log.single().contains("TetheringManager.startTethering/3"))
+    }
+
+    @Test
+    fun tetheringManagerFailureReportsAPositiveCode() {
+        val results = mutableListOf<Int>()
+        PlatformTetheringStart.invokeTetheringManager(FakeTetheringManager { it.onTetheringFailed(5) },
+            FakeStartCallback::class.java, results::add, mutableListOf(), {})
+        PlatformTetheringStart.invokeTetheringManager(FakeTetheringManager { it.onTetheringFailed(0) },
+            FakeStartCallback::class.java, results::add, mutableListOf(), {})
+
+        assertEquals(listOf(5, 1), results)
+    }
+
+    @Test
+    fun aManagerWithoutStartTetheringIsReportedWithoutACall() {
+        val failures = mutableListOf<String>()
+        val results = mutableListOf<Int>()
+
+        assertFalse(PlatformTetheringStart.invokeTetheringManager(Any(), FakeStartCallback::class.java, results::add, failures, {}))
+        assertTrue(failures.single().startsWith("TetheringManager.startTethering/3"))
+        assertTrue(results.isEmpty())
+    }
+
+    @Test
+    fun aTetheringManagerRejectionIsReportedAndRethrown() {
+        val log = mutableListOf<String>()
+        try {
+            PlatformTetheringStart.invokeTetheringManager(RejectingTetheringManager(), FakeStartCallback::class.java,
+                {}, mutableListOf(), log::add)
+            fail("A rejection by the system must reach the caller")
+        } catch (error: InvocationTargetException) {
+            assertTrue(error.targetException is SecurityException)
+        }
+        assertTrue(log.single().contains("rejected by the system"))
     }
 }

@@ -7,6 +7,8 @@ import android.os.IBinder
 import android.os.ResultReceiver
 import java.lang.reflect.InvocationTargetException
 import java.lang.reflect.Method
+import java.lang.reflect.Proxy
+import java.util.concurrent.Executor
 
 /**
  * Starts the car's saved hotspot through the platform's IConnectivityManager.startTethering, which
@@ -16,6 +18,7 @@ import java.lang.reflect.Method
  * The binder object is a non-public IConnectivityManager.Stub.Proxy. Its own member can be unreachable
  * (non-SDK restrictions, or class access checks), so the method is looked up on the interface first,
  * then on the proxy with forced access, and finally, on Android 9 and 10, with a hidden API exemption.
+ * On Android 11 and later the last attempt is TetheringManager.startTethering (see [invokeTetheringManager]).
  */
 internal object PlatformTetheringStart {
     class Candidate(val types: Array<Class<*>>, val arguments: (receiver: Any?, packageName: String) -> Array<Any?>)
@@ -39,7 +42,8 @@ internal object PlatformTetheringStart {
      * hotspot started that way would give the iPhone no address.
      *
      * Android 11 moved tethering out of IConnectivityManager into the tethering module, which an app
-     * cannot reach.
+     * cannot reach on most firmware, so the switch stays off there. [start] still tries it as a last
+     * attempt, because some firmware lets an app reach it.
      */
     fun supported(sdk: Int = Build.VERSION.SDK_INT): Boolean = sdk in Build.VERSION_CODES.O..Build.VERSION_CODES.Q
 
@@ -60,6 +64,7 @@ internal object PlatformTetheringStart {
             log("car hotspot start: retrying with the hidden API exemption")
             if (attempt()) return
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && startWithTetheringManager(context, receiver, failures, log)) return
         log("car hotspot start unavailable: ${failures.joinToString("; ")}")
         throw NoSuchMethodException("startTethering unavailable: ${failures.joinToString("; ")}")
     }
@@ -107,6 +112,81 @@ internal object PlatformTetheringStart {
         }
         return false
     }
+
+    private fun startWithTetheringManager(
+        context: Context,
+        receiver: ResultReceiver,
+        failures: MutableList<String>,
+        log: (String) -> Unit,
+    ): Boolean {
+        val manager = context.getSystemService(TETHERING_SERVICE)
+        if (manager == null) {
+            failures += "TetheringManager: unavailable"
+            return false
+        }
+        val callbackType = try {
+            Class.forName("android.net.TetheringManager\$StartTetheringCallback")
+        } catch (error: ReflectiveOperationException) {
+            failures += "TetheringManager callback: ${describe(error)}"
+            return false
+        }
+        return invokeTetheringManager(manager, callbackType, { code -> receiver.send(code, null) }, failures, log)
+    }
+
+    /**
+     * Calls TetheringManager.startTethering(type, executor, callback), the Android 11+ entry point.
+     * It is a system API, but the tethering service also accepts a caller with WRITE_SETTINGS, and
+     * some firmware lets an app reach it: an Eonon DQ2611S (Android 12, Allwinner) starts its
+     * hotspot this way, while its IConnectivityManager has no startTethering. Returns false when the
+     * call cannot be reached; a call that reached the system and threw is reported and rethrown.
+     * [onResult] gets 0 when tethering started and the platform's positive error code when it failed.
+     */
+    internal fun invokeTetheringManager(
+        manager: Any,
+        callbackType: Class<*>,
+        onResult: (Int) -> Unit,
+        failures: MutableList<String>,
+        log: (String) -> Unit,
+    ): Boolean {
+        val label = "TetheringManager.startTethering/3"
+        val method = try {
+            manager.javaClass.getMethod("startTethering", Int::class.javaPrimitiveType, Executor::class.java, callbackType)
+        } catch (error: ReflectiveOperationException) {
+            failures += "$label: ${describe(error)}"
+            return false
+        } catch (error: SecurityException) {
+            failures += "$label: ${describe(error)}"
+            return false
+        }
+        return try {
+            method.invoke(manager, TETHERING_WIFI, Executor { it.run() }, startCallback(callbackType, onResult))
+            log("car hotspot start: called $label")
+            true
+        } catch (error: InvocationTargetException) {
+            log("car hotspot start: $label rejected by the system: ${describe(error.targetException)}")
+            throw error
+        } catch (error: IllegalAccessException) {
+            failures += "$label: ${describe(error)}"
+            false
+        } catch (error: SecurityException) {
+            failures += "$label: ${describe(error)}"
+            false
+        }
+    }
+
+    /** A StartTetheringCallback that reports 0 when tethering started and a positive code when it failed. */
+    internal fun startCallback(callbackType: Class<*>, onResult: (Int) -> Unit): Any =
+        Proxy.newProxyInstance(callbackType.classLoader, arrayOf(callbackType)) { proxy, method, args ->
+            when (method.name) {
+                "onTetheringStarted" -> { onResult(0); null }
+                // The hotspot poll treats any positive code as a failure; platform error codes are positive.
+                "onTetheringFailed" -> { onResult((args?.firstOrNull() as? Int)?.coerceAtLeast(1) ?: 1); null }
+                "hashCode" -> System.identityHashCode(proxy)
+                "equals" -> proxy === args?.firstOrNull()
+                "toString" -> "CarHotspotStartCallback"
+                else -> null
+            }
+        }
 
     private fun connectivityService(context: Context, failures: MutableList<String>): Any? {
         // ServiceManager is only the way around a field that cannot be read; an empty field means no service.
@@ -160,4 +240,6 @@ internal object PlatformTetheringStart {
     }
 
     private const val TETHERING_WIFI = 0
+    /** Context.TETHERING_SERVICE, a system API constant. */
+    private const val TETHERING_SERVICE = "tethering"
 }
