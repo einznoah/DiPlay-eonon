@@ -2,6 +2,28 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
+> **This is a fork.** It adds support for Eonon head units with NWD vendor firmware and a Goodocom Bluetooth module; see [This fork: Eonon / NWD head units](#this-fork-eonon--nwd-head-units). Everything else is upstream [DiPlay](https://github.com/shihabal3amri/DiPlay). Report problems with these additions here, not upstream.
+
+## This fork: Eonon / NWD head units
+
+Tested on one car: an Eonon DQ2611S (Android 12, Allwinner, firmware `DQ2611S_XRC_S112101`, Bluetooth module `GBTS_AG440`) in a 2006 VW Passat B6 with the red MFA+ cluster and a Raise RP5-VW-001 CAN box, with an iPhone. Other NWD units may differ.
+
+Branch `eonon-upstream` is the current upstream `main` plus the changes below. `main` in this fork is an older copy of upstream.
+
+| Change | Setting | Status on the test car |
+| --- | --- | --- |
+| Wireless CarPlay on Goodocom Bluetooth modules: DiPlay asks the module for the iPhone's iAP2 service, because the vendor framework only passes the phone's address and the module then looks for a serial service the iPhone does not have. | Automatic when the module's control terminal and data socket exist | Works with the built-in car hotspot. With Wi-Fi Direct the iPhone did not join the group. |
+| Car hotspot started through `TetheringManager` on Android 11+. | **Car hotspot** (Connection) | Works; wireless CarPlay starts with the car. |
+| The head unit releases the iPhone's Bluetooth phone and music while CarPlay runs (the signal the factory ZLink app sends), so its phone app no longer pauses CarPlay music after a source change. For wireless CarPlay DiPlay sends it just before it asks the Goodocom module for the iAP2 channel and waits up to 3 s for the phone link to drop; otherwise the module can stop finding any Bluetooth service ("Your iPhone isn't available"). | **Disconnect the car's Bluetooth during CarPlay (experimental)** | The signal and the release order were verified from a shell on the car; wireless CarPlay then connected on the first attempt. |
+| CarPlay track on the instrument cluster through the NWD CAN service and a Raise Volkswagen CAN box: the audio menu shows IPOD, a track count and the playing time. The CAN box cannot show titles. | **CarPlay track on the instrument cluster (experimental)** | Works on the red MFA+. |
+| Subwoofer level from an ESP32 on a USB port (CP2102 serial, lines `@SUB 0`–`@SUB 15`). DiPlay sets it like **DSP → Output → Sub** by calling the head unit's `com.nwd.kernel` service. | **Subwoofer level from an ESP32 (experimental)** | The level command is confirmed by ear; the path from the ESP32 is still being tested. |
+
+Limits of this head unit that affect DiPlay:
+
+- The vendor app killer closes apps a few seconds after they leave the screen. These features run while DiPlay is open, for example while CarPlay is shown.
+- Network ADB (TCP port 6688) is off after every ignition cycle until USB debugging is switched off and on again.
+- Saving in the factory settings menu reboots the unit and resets the UI theme.
+
 **CarPlay for compatible BYD Android head units.** Wired and wireless, with the familiar DiAuto interface. Independent app: `com.shihab.diplay`.
 
 > **BYD support scope:** These projects focus on BYD cars. They may work on other brands, but other brands are unsupported and there are no plans to add support or fix brand-specific incompatibilities.
